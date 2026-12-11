@@ -50,6 +50,7 @@ public class RoundController : MonoBehaviour
     {
         _timeLeft = 0f;
         IsRunning = false;
+        _magazine.CancelReload();
         HideTargets();
         _hudPanel.SetActive(false);
         _resultsView.Show(_score.Score, _score.AccuracyPercent);

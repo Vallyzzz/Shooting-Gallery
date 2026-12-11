@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class Shooter : MonoBehaviour
 {
@@ -8,18 +9,35 @@ public class Shooter : MonoBehaviour
     [SerializeField] private Camera _mainCamera;
     [SerializeField] private LayerMask _targetMask;
     [SerializeField] private float _maxShotDistance = 100f;
+    [SerializeField] private KeyCode _reloadKey = KeyCode.R;
     [SerializeField] private RoundController _round;
     [SerializeField] private ScoreCounter _score;
     [SerializeField] private AmmoMagazine _magazine;
+    [SerializeField] private Button _reloadButton;
     [SerializeField] private AudioSource _audioSource;
     [SerializeField] private AudioClip[] _hitClips;
     [SerializeField] private AudioClip _missClip;
+
+    private void OnEnable()
+    {
+        _reloadButton.onClick.AddListener(StartReload);
+    }
+
+    private void OnDisable()
+    {
+        _reloadButton.onClick.RemoveListener(StartReload);
+    }
 
     private void Update()
     {
         if (!CanPlay())
         {
             return;
+        }
+
+        if (Input.GetKeyDown(_reloadKey))
+        {
+            StartReload();
         }
 
         if (Input.GetMouseButtonDown(LeftMouseButton))
@@ -31,6 +49,16 @@ public class Shooter : MonoBehaviour
     private bool CanPlay()
     {
         return _round.IsRunning;
+    }
+
+    private void StartReload()
+    {
+        if (!CanPlay())
+        {
+            return;
+        }
+
+        _magazine.StartReload();
     }
 
     private void Shoot()
