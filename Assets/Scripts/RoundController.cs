@@ -2,11 +2,16 @@ using UnityEngine;
 
 public class RoundController : MonoBehaviour
 {
+    [SerializeField] private float _roundDuration = 30f;
     [SerializeField] private GameObject _hudPanel;
-    [SerializeField] private Target[] _targets;
     [SerializeField] private ScoreCounter _score;
+    [SerializeField] private Target[] _targets;
+
+    private float _timeLeft;
 
     public bool IsRunning { get; private set; }
+
+    public float TimeLeftNormalized => _timeLeft / _roundDuration;
 
     private void Start()
     {
@@ -14,12 +19,36 @@ public class RoundController : MonoBehaviour
         HideTargets();
     }
 
+    private void Update()
+    {
+        if (!IsRunning)
+        {
+            return;
+        }
+
+        _timeLeft -= Time.deltaTime;
+
+        if (_timeLeft <= 0f)
+        {
+            FinishRound();
+        }
+    }
+
     public void StartRound()
     {
+        _timeLeft = _roundDuration;
         _hudPanel.SetActive(true);
         _score.ResetStats();
         ShowTargets();
         IsRunning = true;
+    }
+
+    private void FinishRound()
+    {
+        _timeLeft = 0f;
+        IsRunning = false;
+        HideTargets();
+        _hudPanel.SetActive(false);
     }
 
     private void ShowTargets()
