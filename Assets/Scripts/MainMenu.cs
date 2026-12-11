@@ -11,10 +11,11 @@ public class MainMenu : MonoBehaviour
     [SerializeField] private Button _aboutButton;
     [SerializeField] private Button _settingsBackButton;
     [SerializeField] private Button _aboutBackButton;
+    [SerializeField] private RoundController _round;
 
     private void OnEnable()
     {
-        _playButton.onClick.AddListener(HideMenu);
+        _playButton.onClick.AddListener(StartGame);
         _settingsButton.onClick.AddListener(ShowSettings);
         _aboutButton.onClick.AddListener(ShowAbout);
         _settingsBackButton.onClick.AddListener(HideSettings);
@@ -23,16 +24,17 @@ public class MainMenu : MonoBehaviour
 
     private void OnDisable()
     {
-        _playButton.onClick.RemoveListener(HideMenu);
+        _playButton.onClick.RemoveListener(StartGame);
         _settingsButton.onClick.RemoveListener(ShowSettings);
         _aboutButton.onClick.RemoveListener(ShowAbout);
         _settingsBackButton.onClick.RemoveListener(HideSettings);
         _aboutBackButton.onClick.RemoveListener(HideAbout);
     }
 
-    private void HideMenu()
+    private void StartGame()
     {
         _mainMenuPanel.SetActive(false);
+        _round.StartRound();
     }
 
     private void ShowSettings()
