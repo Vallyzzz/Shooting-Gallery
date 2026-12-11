@@ -11,7 +11,6 @@ public class ButtonClickSound : MonoBehaviour
 
     private void Awake()
     {
-        _audioSource.ignoreListenerPause = true;
         _buttons = _canvas.GetComponentsInChildren<Button>(true);
     }
 
@@ -33,6 +32,10 @@ public class ButtonClickSound : MonoBehaviour
 
     private void PlayClick()
     {
+        if (AudioListener.pause)
+        {
+            return;
+        }
         _audioSource.PlayOneShot(_clickClip);
     }
 }

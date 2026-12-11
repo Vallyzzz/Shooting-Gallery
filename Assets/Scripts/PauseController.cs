@@ -11,6 +11,7 @@ public class PauseController : MonoBehaviour
     [SerializeField] private GameObject _pausePanel;
     [SerializeField] private GameObject _settingsPanel;
     [SerializeField] private Button _settingsBackButton;
+    [SerializeField] private AudioSource[] _effectSourses;
 
     public bool IsPaused { get; private set; }
 
@@ -29,12 +30,15 @@ public class PauseController : MonoBehaviour
     private void OnDestroy()
     {
         Time.timeScale = NormalTimeScale;
+        AudioListener.pause = false;
     }
 
     private void Pause()
     {
         IsPaused = true;
         Time.timeScale = PausedTimeScale;
+        AudioListener.pause = true;
+        StopEffects();
         _pausePanel.SetActive(true);
         _settingsPanel.SetActive(true);
         _settingsBackButton.gameObject.SetActive(false);
@@ -44,8 +48,17 @@ public class PauseController : MonoBehaviour
     {
         IsPaused = false;
         Time.timeScale = NormalTimeScale;
+        AudioListener.pause = false;
         _pausePanel.SetActive(false);
         _settingsPanel.SetActive(false);
         _settingsBackButton.gameObject.SetActive(true);
+    }
+
+    private void StopEffects()
+    {
+        foreach (AudioSource sourse in _effectSourses)
+        {
+            sourse.Stop();
+        }
     }
 }
