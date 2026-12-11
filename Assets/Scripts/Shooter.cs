@@ -12,6 +12,7 @@ public class Shooter : MonoBehaviour
     [SerializeField] private KeyCode _reloadKey = KeyCode.R;
     [SerializeField] private RoundController _round;
     [SerializeField] private ScoreCounter _score;
+    [SerializeField] private PauseController _pause;
     [SerializeField] private AmmoMagazine _magazine;
     [SerializeField] private Button _reloadButton;
     [SerializeField] private AudioSource _audioSource;
@@ -48,7 +49,7 @@ public class Shooter : MonoBehaviour
 
     private bool CanPlay()
     {
-        return _round.IsRunning;
+        return _round.IsRunning && !_pause.IsPaused;
     }
 
     private void StartReload()
