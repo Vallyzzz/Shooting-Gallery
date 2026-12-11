@@ -10,6 +10,7 @@ public class Shooter : MonoBehaviour
     [SerializeField] private float _maxShotDistance = 100f;
     [SerializeField] private RoundController _round;
     [SerializeField] private ScoreCounter _score;
+    [SerializeField] private AmmoMagazine _magazine;
     [SerializeField] private AudioSource _audioSource;
     [SerializeField] private AudioClip[] _hitClips;
     [SerializeField] private AudioClip _missClip;
@@ -35,6 +36,11 @@ public class Shooter : MonoBehaviour
     private void Shoot()
     {
         if (EventSystem.current.IsPointerOverGameObject())
+        {
+            return;
+        }
+
+        if (!_magazine.TryConsume())
         {
             return;
         }

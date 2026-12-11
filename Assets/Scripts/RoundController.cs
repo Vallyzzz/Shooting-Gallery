@@ -6,6 +6,7 @@ public class RoundController : MonoBehaviour
     [SerializeField] private GameObject _hudPanel;
     [SerializeField] private ScoreCounter _score;
     [SerializeField] private ResultsView _resultsView;
+    [SerializeField] private AmmoMagazine _magazine;
     [SerializeField] private Target[] _targets;
 
     private float _timeLeft;
@@ -40,6 +41,7 @@ public class RoundController : MonoBehaviour
         _timeLeft = _roundDuration;
         _hudPanel.SetActive(true);
         _score.ResetStats();
+        _magazine.Refill();
         ShowTargets();
         IsRunning = true;
     }
