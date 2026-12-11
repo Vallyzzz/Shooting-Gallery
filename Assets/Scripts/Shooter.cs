@@ -10,6 +10,9 @@ public class Shooter : MonoBehaviour
     [SerializeField] private float _maxShotDistance = 100f;
     [SerializeField] private RoundController _round;
     [SerializeField] private ScoreCounter _score;
+    [SerializeField] private AudioSource _audioSource;
+    [SerializeField] private AudioClip[] _hitClips;
+    [SerializeField] private AudioClip _missClip;
 
     private void Update()
     {
@@ -47,5 +50,12 @@ public class Shooter : MonoBehaviour
         }
 
         _score.RegisterShot(isHit);
+        PlayShotSound(isHit);
+    }
+
+    private void PlayShotSound(bool isHit)
+    {
+        AudioClip clip = isHit ? _hitClips[Random.Range(0, _hitClips.Length)] : _missClip;
+        _audioSource.PlayOneShot(clip);
     }
 }
