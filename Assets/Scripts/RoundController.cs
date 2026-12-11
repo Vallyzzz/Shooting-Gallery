@@ -4,6 +4,7 @@ public class RoundController : MonoBehaviour
 {
     [SerializeField] private GameObject _hudPanel;
     [SerializeField] private Target[] _targets;
+    [SerializeField] private ScoreCounter _score;
 
     public bool IsRunning { get; private set; }
 
@@ -16,6 +17,7 @@ public class RoundController : MonoBehaviour
     public void StartRound()
     {
         _hudPanel.SetActive(true);
+        _score.ResetStats();
         ShowTargets();
         IsRunning = true;
     }

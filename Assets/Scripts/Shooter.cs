@@ -1,0 +1,51 @@
+using UnityEngine;
+using UnityEngine.EventSystems;
+
+public class Shooter : MonoBehaviour
+{
+    private const int LeftMouseButton = 0;
+
+    [SerializeField] private Camera _mainCamera;
+    [SerializeField] private LayerMask _targetMask;
+    [SerializeField] private float _maxShotDistance = 100f;
+    [SerializeField] private RoundController _round;
+    [SerializeField] private ScoreCounter _score;
+
+    private void Update()
+    {
+        if (!CanPlay())
+        {
+            return;
+        }
+
+        if (Input.GetMouseButtonDown(LeftMouseButton))
+        {
+            Shoot();
+        }
+    }
+
+    private bool CanPlay()
+    {
+        return _round.IsRunning;
+    }
+
+    private void Shoot()
+    {
+        if (EventSystem.current.IsPointerOverGameObject())
+        {
+            return;
+        }
+
+        Ray ray = _mainCamera.ScreenPointToRay(Input.mousePosition);
+        RaycastHit2D hit = Physics2D.GetRayIntersection(ray, _maxShotDistance, _targetMask);
+        Target target = hit.collider != null ? hit.collider.GetComponent<Target>() : null;
+        bool isHit = target != null;
+
+        if (isHit)
+        {
+            target.Hit();
+        }
+
+        _score.RegisterShot(isHit);
+    }
+}
